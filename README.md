@@ -2,7 +2,7 @@
 
 Hunter MCP connects Claude to your Hunter account through the Model Context Protocol (MCP). Ask in plain language, and Claude can find companies and people, find and verify email addresses, and enrich contacts. It can also organize leads and lists, run email sequences, and push leads to your CRM.
 
-This plugin adds the Hunter MCP server and 13 Hunter skills to Claude Code and Claude Cowork.
+This plugin adds the Hunter MCP server, 13 Hunter skills and 1 Hunter loop to Claude Code and Claude Cowork.
 
 - **Endpoint:** `https://mcp.hunter.io/mcp`
 - **Transport:** Streamable HTTP
@@ -56,6 +56,18 @@ Hunter provides 13 skills. Claude starts a skill when your request matches it. Y
 | **Company Lists** | Save and organize target accounts | "Save these companies to Target Accounts" |
 | **Push to CRM** | Sync leads to your connected CRM | "Push my Q2 leads to HubSpot" |
 | **Check Usage** | See your plan and remaining credits | "How many credits do I have left?" |
+
+## Loops
+
+A loop is a job with many steps that Claude can do again each week. A loop stops and waits for your approval before it changes data outside Hunter.
+
+| Loop | What it does | Try saying... |
+|------|-------------|---------------|
+| **CRM clean-up** | Verifies the emails in your CRM, removes the invalid contacts after you approve, and finds new people in the same roles | "Run the CRM clean-up loop" |
+
+You can also start the loop by name: `/hunter:crm-clean-up`.
+
+To read and update your CRM, the loop uses a CRM tool that you connected to Claude. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export of your contacts.
 
 ## Tools
 

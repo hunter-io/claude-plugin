@@ -1,7 +1,7 @@
 {
   "name": "hunter",
   "description": "Find and verify professional email addresses, search contacts by domain, enrich company and person data, organize leads and lists, run outreach sequences, and push to your CRM -- directly in Claude.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {
     "name": "Hunter.io",
     "url": "https://hunter.io"
