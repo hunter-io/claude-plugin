@@ -3,6 +3,7 @@ name: crm-clean-up
 description: Runs the weekly Hunter CRM clean-up loop. The loop verifies the emails in the user's CRM, removes the invalid contacts after approval, and finds new people in the same roles. Use when the user asks to clean their CRM contacts or to run the CRM clean-up loop.
 metadata:
   title: Keep your CRM clean
+  playbook: https://hunter.io/playbooks/crm-hygiene/
 ---
 
 Run my weekly CRM clean-up loop with Hunter.
