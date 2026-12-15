@@ -2,7 +2,7 @@
 
 Hunter MCP connects Claude to your Hunter account through the Model Context Protocol (MCP). Ask in plain language, and Claude can find companies and people, find and verify email addresses, and enrich contacts. It can also organize leads and lists, run email sequences, and push leads to your CRM.
 
-This plugin adds the Hunter MCP server, 13 Hunter skills and 1 Hunter loop to Claude Code and Claude Cowork.
+This plugin adds the Hunter MCP server, 14 Hunter skills and 1 Hunter loop to Claude Code and Claude Cowork.
 
 - **Endpoint:** `https://mcp.hunter.io/mcp`
 - **Transport:** Streamable HTTP
@@ -36,6 +36,18 @@ The plugin uses OAuth. No API key goes in a configuration file.
 Claude never sees your Hunter password or your API key.
 
 If you do not have a Hunter account, [sign up for free](https://hunter.io/users/sign_up).
+
+## Data sources and opt-out
+
+Hunter collects professional email addresses from public web pages, such as company websites, press releases, and professional directories. Hunter shows the source of each address.
+
+Hunter also generates some addresses from a person's name and the email pattern of their company. Hunter labels these addresses as generated and gives each one a confidence score.
+
+Hunter processes this data under legitimate interest (GDPR Article 6(1)(f)). [hunter.io/transparency/our-data](https://hunter.io/transparency/our-data) explains how Hunter finds, generates, and keeps this data.
+
+Anyone can remove their data at [hunter.io/claim](https://hunter.io/claim), with no Hunter account. To correct or remove their data by email, they can write to privacy@hunter.io. Hunter adds each removed address to a suppression list, so the address does not come back.
+
+Every sequence that Claude creates through this plugin has the unsubscribe link turned on. Recipients can use this link to stop the emails.
 
 ## Skills
 
