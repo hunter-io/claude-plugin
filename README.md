@@ -39,7 +39,7 @@ If you do not have a Hunter account, [sign up for free](https://hunter.io/users/
 
 ## Skills
 
-Hunter provides 13 skills. Claude starts a skill when your request matches it. You can also start a skill by name, for example `/hunter:email-finder`.
+Hunter provides 14 skills. Claude starts a skill when your request matches it. You can also start a skill by name, for example `/hunter:email-finder`.
 
 | Skill | What it does | Try saying... |
 |-------|-------------|---------------|
@@ -51,6 +51,7 @@ Hunter provides 13 skills. Claude starts a skill when your request matches it. Y
 | **Discover** | Find companies by criteria and size their contacts (free) | "Fintech startups in France, 50-200 employees" |
 | **Prospecting** | Full end-to-end pipeline | "Build a prospect list of CTOs at fintech startups" |
 | **Build Sequences** | Create and run email outreach sequences | "Set up a 3-step sequence for my leads and start it" |
+| **Cold Email Coach** | Review a cold email and write three versions to A/B test | "Review this cold email and give me 3 versions to test" |
 | **Manage Leads** | Create, tag, and organize leads | "Tag these contacts 'priority'" |
 | **Lead Lists** | Build and organize leads lists | "Save these to a Q2 Outreach list" |
 | **Company Lists** | Save and organize target accounts | "Save these companies to Target Accounts" |
