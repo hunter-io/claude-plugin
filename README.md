@@ -125,14 +125,14 @@ Try: "Find the email address of the head of marketing at notion.com and check th
 
 | Tool | Title | Credits | Data |
 |---|---|---|---|
-| `Bulk-Domain-Search` | Bulk Domain Search | 1 credit per 10 emails returned for each company, rounded up | Paid lookup |
-| `Domain-Search` | Domain Search | 1 credit per 10 emails returned, rounded up | Paid lookup |
-| `Domain-Search-Found` | Domain Search (Found Emails Only) | 1 credit per 10 emails returned, rounded up | Paid lookup |
+| `Bulk-Domain-Search` | Bulk Domain Search | 1 credit per 10 emails returned for each company, rounded up | Paid, saves leads |
+| `Domain-Search` | Domain Search | 1 credit per 10 emails returned, rounded up | Paid, saves leads |
+| `Domain-Search-Found` | Domain Search (Found Emails Only) | 1 credit per 10 emails returned, rounded up | Paid, saves leads |
 | `Email-Count` | Email Count | Free | Reads |
 | `Email-Finder` | Email Finder | 1 credit | Paid, saves leads |
 | `Email-Verifier` | Email Verifier | 0.5 credit | Paid, saves leads |
 | `Preview-People` | Preview People (Free) | Free | Reads |
-| `Reveal-Emails` | Reveal Emails (1 Credit Each) | 1 credit per email | Paid lookup |
+| `Reveal-Emails` | Reveal Emails (1 Credit Each) | 1 credit per email | Paid, saves leads |
 
 ### Enrichment
 
