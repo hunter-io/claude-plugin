@@ -21,8 +21,6 @@
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://hunter.io/",
     "privacyPolicyURL": "https://hunter.io/privacy-policy",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png",
     "defaultPrompt": [
       "Find Jane Smith's email at Stripe.",
       "Who works at notion.com?",
