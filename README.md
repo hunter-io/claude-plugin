@@ -334,17 +334,19 @@ Try: "What is new in my Hunter account this week?"
 
 ### Account and API keys
 
-Read the plan, team, and credit usage. Manage the API keys of the connected user.
+Read the plan, team, and credit usage. Open a credit budget that caps the credits of one run. Manage the API keys of the connected user.
 
 Try: "How many credits do I have left?"
 
 | Tool | Title | Credits | Data |
 |---|---|---|---|
+| `Close-Credit-Budget` | Close Credit Budget | Free | Writes |
 | `Create-API-Key` | Create API Key | Free | Irreversible |
 | `Delete-API-Key` | Delete API Key | Free | Irreversible |
 | `Get-Account-Details` | Get Account Details | Free | Reads |
 | `Get-Usage` | Get Quota Usage | Free | Reads |
 | `List-API-Keys` | List API Keys | Free | Reads |
+| `Open-Credit-Budget` | Open Credit Budget | Free | Writes |
 
 ### Planning and feedback
 

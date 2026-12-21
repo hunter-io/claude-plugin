@@ -48,11 +48,16 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
 11. Tell me the number of contacts to verify and the maximum cost: 1 verification for each contact (0.5 credit on plans with one shared credit pool).
     - If the cost is more than the credits that remain, stop and ask me what to do.
     - If this is the first run, wait for my OK before you continue.
+    - Then open a credit budget for this run with Open-Credit-Budget (free). Set `label` to `crm-clean-up` and `credits` to the maximum cost in credits. If you already plan phase 2, add its maximum cost (step 16).
+    - If I just gave my OK for this cost, set `confirmed_credit_use` to true. If the result is `approval_required`, ask me, then call it again with `confirmed_credit_use` set to true.
+    - Pass its `budget_id` on every paid call of this run. Then do not ask me before each batch.
+    - If a result has `credit_budget_exhausted`, stop at a clean point. Tell me what the run did and what is left. Ask me before you open a new budget.
+    - If the budget cannot open (for example, my plan has no credit budgets), go on without `budget_id`. Then ask me before each batch when the result says `approval_required`.
 12. If there are more than 100 contacts, verify them in batches of 100. After each batch, give me one line of progress.
 
 ## Phase 1: Find the bad data
 
-13. Call Email-Verifier for each contact. Do not set `leads_list_id`.
+13. Call Email-Verifier for each contact, with the `budget_id` of the run. Do not set `leads_list_id`.
     - If this is the first run, create the loop list when all contacts of all pages are verified. Use Create-Leads-List (free) with exactly this name: "Loop · CRM clean-up". Note its `id`.
     - The list tells the next runs that a full run is complete. If the first run stops before the end, do not create the list.
 14. Sort the results by `status`:
@@ -71,8 +76,8 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
       - If you can archive, say that you will archive them.
       - If you cannot archive but you can delete, say so and ask if I want you to delete them. Say where my CRM puts deleted contacts only if you know it. For example: "Your CRM cannot archive contacts. Do you want me to delete them? HubSpot keeps deleted contacts in its recycle bin for 90 days."
       - If you can do neither, say that you will give me the list with CRM links. I remove the contacts myself.
-    - Do I want new prospects at the companies of the contacts that I remove? Give the maximum cost: 1 search and 2 verifications for each contact. If the cost is more than the credits that remain, say so and tell me how many contacts the credits cover.
-17. Do nothing more until I answer. If this run is on a schedule and nobody answers, end the run after the report. I will answer in this conversation later.
+    - Do I want new prospects at the companies of the contacts that I remove? Give the maximum cost: 10 searches and 2 verifications for each contact (11 credits on plans with one shared credit pool). If the cost is more than the credits that remain, say so and tell me how many contacts the credits cover.
+17. Do nothing more until I answer. If this run is on a schedule and nobody answers, close the credit budget (step 25) and end the run after the report. I will answer in this conversation later.
 18. When I approve, update my CRM with your CRM tool. Do the first of these that applies:
     - If you can archive, archive the approved contacts.
     - If you cannot archive and I said yes to delete at the checkpoint, delete them. If my CRM lets you choose, use the option that I can undo, for example "Restorable delete" in HubSpot. If my answer about delete is not clear, ask me again before you delete.
@@ -84,17 +89,21 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
 
 Do phase 2 only if I said yes to new prospects at the checkpoint. The lost contacts are the remove candidates that I approved for removal, also the ones that I remove myself.
 
+If the credit budget of the run does not cover the maximum cost of phase 2 (step 16), close it with Close-Credit-Budget (free). Then open a new budget for phase 2 as in step 11, with the same `label` and with `credits` set to that maximum cost. Use the new `budget_id` for the rest of the run.
+
 19. Group the lost contacts by company domain. If a lost contact has no company domain, use the domain of its email. If you still have no valid domain (for example, for a `bad format` email), leave the contact out. Leave out webmail domains, such as gmail.com or outlook.com. Also leave out lost contacts with no job title, because the loop cannot know which role to find. Tell me which lost contacts you left out.
 20. Call List-Leads (free) for each lost contact. Set `leads_list_id` to the loop list, `query` to the company domain, `department` to the department of the lost contact, and `position_keywords` to the main words of its job title. If it finds a lead, the loop already has a prospect for this role, so skip this lost contact.
 21. For each lost contact that is left, call Domain-Search with these parameters:
     - `domain`: the company domain.
     - `type`: `personal`.
     - `department` and `seniority`: the values that match the role of the lost contact.
-    - `limit`: 10. Then the search costs 1 credit at most, and only if it finds emails.
+    - `limit`: 10. The search costs nothing if it finds no emails. With `seniority`, Hunter can charge 1 search for each email that it returns, so 10 searches at most.
 
     If several lost contacts need the same company domain and filters, do one search for all of them. If more than 5 lost contacts share the search, set `limit` to 2 times their number (100 at most). If the search finds nobody, search again one time with `department` only.
 
-    If several lost contacts at different companies need the same filters, you can use Bulk-Domain-Search for them. Send at most 50 domains in each call. Set `confirmed_credit_use` to true, because I approved the cost at the checkpoint.
+    If several lost contacts at different companies need the same filters, you can use Bulk-Domain-Search for them. Send at most 50 domains in each call. Pass the `budget_id` of the run. If the run has no budget, set `confirmed_credit_use` to true, because I approved the cost at the checkpoint.
+
+    Pass the `budget_id` of the run on each Domain-Search and Email-Verifier call of phase 2 too.
 
 22. Pick at most 2 people for each lost contact. Pick the job titles closest to the role of the lost contact. Leave out the lost contact. Do not pick the same person for two lost contacts. Search my CRM for the email of each person that you picked, and leave out the people who are already in my CRM. A weekly run did not read all contacts, so do this search every time.
 23. Make sure that each person that you picked has a `valid` address. Use the search result first:
@@ -107,7 +116,7 @@ Do phase 2 only if I said yes to new prospects at the checkpoint. The lost conta
 
 ## Summary
 
-25. Show me a summary:
+25. Close the credit budget of the run with Close-Credit-Budget (free). Then show me a summary:
     - A table of the new prospects: name, job title, company, email, and the role of the lost contact.
     - The credits that this run used. Add up the `credits.used` values of the paid results for each `credits.unit`. If the unit is `search` or `verification`, give the two totals apart: they are separate quotas.
     - The link to the list "Loop · CRM clean-up": `https://hunter.io/leads?leads_list_id=` followed by the `id` of the loop list.
