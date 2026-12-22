@@ -76,7 +76,7 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
       - If you can archive, say that you will archive them.
       - If you cannot archive but you can delete, say so and ask if I want you to delete them. Say where my CRM puts deleted contacts only if you know it. For example: "Your CRM cannot archive contacts. Do you want me to delete them? HubSpot keeps deleted contacts in its recycle bin for 90 days."
       - If you can do neither, say that you will give me the list with CRM links. I remove the contacts myself.
-    - Do I want new prospects at the companies of the contacts that I remove? Give the maximum cost: 10 searches and 2 verifications for each contact (11 credits on plans with one shared credit pool). If the cost is more than the credits that remain, say so and tell me how many contacts the credits cover.
+    - Do I want new prospects at the companies of the contacts that I remove? Give the maximum cost: 11 searches and 2 verifications for each contact (12 credits on plans with one shared credit pool). If the cost is more than the credits that remain, say so and tell me how many contacts the credits cover.
 17. Do nothing more until I answer. If this run is on a schedule and nobody answers, close the credit budget (step 25) and end the run after the report. I will answer in this conversation later.
 18. When I approve, update my CRM with your CRM tool. Do the first of these that applies:
     - If you can archive, archive the approved contacts.
@@ -89,10 +89,11 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
 
 Do phase 2 only if I said yes to new prospects at the checkpoint. The lost contacts are the remove candidates that I approved for removal, also the ones that I remove myself.
 
-If the credit budget of the run does not cover the maximum cost of phase 2 (step 16), close it with Close-Credit-Budget (free). Then open a new budget for phase 2 as in step 11, with the same `label` and with `credits` set to that maximum cost. Use the new `budget_id` for the rest of the run.
-
 19. Group the lost contacts by company domain. If a lost contact has no company domain, use the domain of its email. If you still have no valid domain (for example, for a `bad format` email), leave the contact out. Leave out webmail domains, such as gmail.com or outlook.com. Also leave out lost contacts with no job title, because the loop cannot know which role to find. Tell me which lost contacts you left out.
 20. Call List-Leads (free) for each lost contact. Set `leads_list_id` to the loop list, `query` to the company domain, `department` to the department of the lost contact, and `position_keywords` to the main words of its job title. If it finds a lead, the loop already has a prospect for this role, so skip this lost contact.
+
+    Then find the maximum cost of phase 2 for the lost contacts that are left, as in step 16. If the credit budget of the run does not cover it, close the budget with Close-Credit-Budget (free). Then open a new budget for phase 2 as in step 11, with the same `label` and with `credits` set to that cost. My yes at the checkpoint covers it, so set `confirmed_credit_use` to true. Use the new `budget_id` for the rest of the run.
+
 21. For each lost contact that is left, call Domain-Search with these parameters:
     - `domain`: the company domain.
     - `type`: `personal`.
@@ -106,6 +107,9 @@ If the credit budget of the run does not cover the maximum cost of phase 2 (step
     Pass the `budget_id` of the run on each Domain-Search and Email-Verifier call of phase 2 too.
 
 22. Pick at most 2 people for each lost contact. Pick the job titles closest to the role of the lost contact. Leave out the lost contact. Do not pick the same person for two lost contacts. Search my CRM for the email of each person that you picked, and leave out the people who are already in my CRM. A weekly run did not read all contacts, so do this search every time.
+
+    If nobody is left for a lost contact and its search used `seniority`, search again one time with `department` only. Then pick from the new results in the same way.
+
 23. Make sure that each person that you picked has a `valid` address. Use the search result first:
     - If the result shows `accept_all: true` for the domain, leave the person out. Hunter cannot confirm these addresses.
     - If `verification.status` is `valid` and `verification.date` is in the last 30 days, keep the person. Do not verify again.
