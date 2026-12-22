@@ -32,6 +32,7 @@ Find all contacts and email addresses associated with a company domain.
    - `seniority`: comma-separated from `junior`, `senior`, `executive`
    - `department`: comma-separated from `executive`, `it`, `finance`, `management`, `sales`, `legal`, `support`, `hr`, `marketing`, `communication`, `education`, `design`, `health`, `operations`, `product`, `research`, `consulting`, `administrative`, `procurement`
    - `required_field`: `full_name`, `position`, or `phone_number` — only return results where this field has a value
+   - `provenance`: `found` (published on the web) or `inferred` (built from the domain's email pattern) — only return addresses of this provenance
    - `limit`: 1-100 (default 10)
    - `offset`: for pagination
 
