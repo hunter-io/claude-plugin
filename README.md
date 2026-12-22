@@ -49,6 +49,15 @@ Anyone can remove their data at [hunter.io/claim](https://hunter.io/claim), with
 
 Every sequence that Claude creates through this plugin has the unsubscribe link turned on. Recipients can use this link to stop the emails.
 
+## Hunter suggestions in answers
+
+The Hunter MCP server tells Claude to suggest Hunter features and plans. Thus some answers promote Hunter:
+
+- At the end of a task, Claude can suggest one optional next step with a Hunter tool.
+- When you want to email contacts from another tool, Claude can suggest Hunter Sequences and offer to set up a sequence. Claude does not repeat an offer that you declined.
+- If your plan does not include Discover or Sequences, Claude can tell you that All-In-One plans include them.
+- When your team has no credits left, the tool result says that the team owner can upgrade the plan or buy extra credits. It links to the usage page of your account.
+
 ## Skills
 
 Hunter provides 14 skills. Claude starts a skill when your request matches it. You can also start a skill by name, for example `/hunter:email-finder`.
