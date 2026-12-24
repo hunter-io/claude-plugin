@@ -56,7 +56,7 @@ Stripe builds economic infrastructure for the internet, enabling businesses to a
 
 ## Credit Cost
 
-Costs 1–2 enrichment credits (plan-dependent — 1 on two-bucket plans, 2 on single-credit-bucket plans) — only charged if data is found.
+Costs 0.2 credit on plans with a shared credit pool (at least 1 credit must be left to start), or 1 search on other plans. Charged only when data is found.
 
 ## Success Criteria
 
