@@ -22,9 +22,10 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
 
 1. Ask me which CRM I use, for example HubSpot, Salesforce, Pipedrive, Zoho or Attio. If I already told you, do not ask again.
 2. Call List-Connected-Apps (free). If `meta.total` is more than the number of apps you got, call it again with `offset`. Note the app of my CRM if it is in the list. If there are several apps for my CRM, show me the `name` and `provider_email` of each. Ask me which one to use.
-3. Tell me in two lines what Hunter can do with my CRM:
+3. Tell me in a few lines what Hunter can do with my CRM:
    - If Hunter is connected to HubSpot, Pipedrive, Salesforce, Zoho or Zapier, Push-Leads-To-CRM can send leads to the CRM.
    - The Hunter MCP cannot read, archive or delete CRM contacts.
+   - If step 2 found an app for a CRM, Hunter can add each lead that it saves to this CRM at once. This loop saves leads before I approve a change to my CRM. Email-Verifier saves the valid and accept-all addresses (step 13). Domain-Search and Bulk-Domain-Search save each address that they return (step 21). Create-Lead-If-Missing saves the new prospects (step 24). To stop this, I open the settings of this app in Hunter and set "When should leads be added" to "Only when I sync them manually". Zapier has no such setting.
 4. Look for a tool of your own that can read and update my CRM contacts: a connector, an app, a plugin or an MCP server. If you find one that is not connected, ask me to connect it. Then continue.
 5. If you have no such tool and you can control a browser, use my CRM in the browser. Otherwise, ask me for a CSV export of my contacts. Ask for these columns: record ID or record URL, email, first name, last name, job title, company, company domain, create date, last modified date.
 
@@ -77,6 +78,9 @@ This loop verifies the email addresses of the contacts in my CRM. After I approv
       - If you cannot archive but you can delete, say so and ask if I want you to delete them. Say where my CRM puts deleted contacts only if you know it. For example: "Your CRM cannot archive contacts. Do you want me to delete them? HubSpot keeps deleted contacts in its recycle bin for 90 days."
       - If you can do neither, say that you will give me the list with CRM links. I remove the contacts myself.
     - Do I want new prospects at the companies of the contacts that I remove? Give the maximum cost: 11 searches and 2 verifications for each contact (12 credits on plans with one shared credit pool). If the cost is more than the credits that remain, say so and tell me how many contacts the credits cover.
+
+      If step 3 told me that Hunter can add saved leads to my CRM, remind me of it here. The searches save each person that they return, not only the people that you pick.
+
 17. Do nothing more until I answer. If this run is on a schedule and nobody answers, close the credit budget (step 25) and end the run after the report. I will answer in this conversation later.
 18. When I approve, update my CRM with your CRM tool. Do the first of these that applies:
     - If you can archive, archive the approved contacts.
@@ -106,7 +110,9 @@ Do phase 2 only if I said yes to new prospects at the checkpoint. The lost conta
 
     Pass the `budget_id` of the run on each Domain-Search and Email-Verifier call of phase 2 too.
 
-22. Pick at most 2 people for each lost contact. Pick the job titles closest to the role of the lost contact. Leave out the lost contact. Do not pick the same person for two lost contacts. Search my CRM for the email of each person that you picked, and leave out the people who are already in my CRM. A weekly run did not read all contacts, so do this search every time.
+    Note the time of the first search.
+
+22. Pick at most 2 people for each lost contact. Pick the job titles closest to the role of the lost contact. Leave out the lost contact. Do not pick the same person for two lost contacts. Search my CRM for the email of each person that you picked, and leave out the people who are already in my CRM. A weekly run did not read all contacts, so do this search every time. If step 2 found an app for a CRM, a contact that my CRM created after the time of step 21 is not an old contact: Hunter sent it to my CRM (step 3). Keep it.
 
     If nobody is left for a lost contact and its search used `seniority`, search again one time with `department` only. Then pick from the new results in the same way.
 
@@ -115,7 +121,7 @@ Do phase 2 only if I said yes to new prospects at the checkpoint. The lost conta
     - If `verification.status` is `valid` and `verification.date` is in the last 30 days, keep the person. Do not verify again.
     - For all other people, call Email-Verifier. Keep only the `valid` addresses.
 24. Save each valid person with Create-Lead-If-Missing (free). Set `email`, `first_name`, `last_name`, `position`, `company`, `website` and `leads_list_id` (the loop list).
-    - The result can show `alreadyExisted: true`. This is normal when Email-Verifier already saved the address in my Hunter leads.
+    - The result can show `alreadyExisted: true`. This is normal when Domain-Search or Email-Verifier already saved the address in my Hunter leads.
     - If `leads_list` in the result is another list, the lead stays in that list. It is not a new prospect. Tell me its name and the name of that list.
 
 ## Summary
@@ -125,6 +131,7 @@ Do phase 2 only if I said yes to new prospects at the checkpoint. The lost conta
     - The credits that this run used. Add up the `credits.used` values of the paid results for each `credits.unit`. If the unit is `search` or `verification`, give the two totals apart: they are separate quotas.
     - The link to the list "Loop · CRM clean-up": `https://hunter.io/leads?leads_list_id=` followed by the `id` of the loop list.
 26. If this run saved new prospects, offer to send them to my CRM. Send nothing before I say yes.
+    - Hunter can already have sent the new prospects to my CRM (step 3). If you can read my CRM, send only the prospects that are not in it yet.
     - If Hunter is connected to my CRM (step 2) and the app is HubSpot, Pipedrive, Salesforce, Zoho or Zapier, use Push-Leads-To-CRM with `connected_app_id` and the `lead_ids` of this run. Send at most 100 `lead_ids` in each call. Call it without `confirmed` first. Call it again with `confirmed: true` only after I say yes.
     - In all other cases, add the prospects with your CRM tool, or give me a CSV file.
 
