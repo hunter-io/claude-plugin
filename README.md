@@ -86,10 +86,11 @@ A loop is a job with many steps that Claude can do again each week. A loop stops
 | Loop | What it does | Try saying... |
 |------|-------------|---------------|
 | **CRM clean-up** | Verifies the emails in your CRM, removes the invalid contacts after you approve, and finds new people in the same roles | "Run the CRM clean-up loop" |
+| **Clone your last win** | Starts from a customer that you won, finds similar companies and the people in the role of your buyer, then gets and verifies their emails after you approve | "Clone my last win" |
 
-You can also start the loop by name: `/hunter:crm-clean-up`.
+You can also start a loop by name: `/hunter:crm-clean-up` or `/hunter:clone-last-win`.
 
-To read and update your CRM, the loop uses a CRM tool that you connected to Claude. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export of your contacts.
+To read and update your CRM, a loop uses a CRM tool that you connected to Claude. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export.
 
 ## Tools
 
